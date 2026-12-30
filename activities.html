@@ -278,6 +278,11 @@
             background-color: #333;
         }
 
+        body.dark-mode .group-work-placeholder {
+            background: linear-gradient(135deg, #3b4d43, #415e59);
+            color: #e0e0e0;
+        }
+
         body.dark-mode .btn-view {
             background-color: #6B8F71;
         }
@@ -427,6 +432,20 @@
             height: 100%;
             border: none;
             pointer-events: none;
+        }
+
+        .thumb-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .group-work-placeholder {
+            background: linear-gradient(135deg, #e1eee4, #c8dfd3);
+            color: #315b47;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 1px;
         }
 
         .btn-view {
@@ -644,24 +663,48 @@
             }
 
             .navbar-box {
-                padding: 11px 18px;
+                flex-wrap: nowrap;
+                column-gap: 4px;
+                padding: 8px;
                 border-radius: 25px;
+            }
+
+            .navbar-box > .d-flex:first-child {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .navbar-box > .d-flex:last-child {
+                flex: 0 0 auto;
+                justify-content: flex-end;
             }
 
             .logo-container {
                 width: 40px;
                 height: 40px;
+                flex-shrink: 0;
             }
 
             .welcome-text {
-                font-size: 15px;
-                margin-left: 8px;
+                font-size: 12px;
+                margin-left: 6px;
+                max-width: 40vw;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
             }
 
             .nav-link-custom {
-                padding: 6px 12px;
-                margin: 0 2px;
-                font-size: 12px;
+                padding: 5px 6px;
+                font-size: 11px;
+                margin: 0 1px;
+                white-space: nowrap;
+            }
+
+            .theme-toggle {
+                font-size: 16px;
+                padding: 4px 6px;
+                margin-left: 2px;
             }
 
             .main-content {
@@ -761,7 +804,7 @@
                     <img src="Photo/Julia's Logo.png" alt="Julia Mae Logo"
                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'logo-placeholder\'>JM</div>'">
                 </div>
-                <div class="welcome-text">Welcome!</div>
+                <div class="welcome-text">Welcome to my Space!</div>
             </div>
 
             <div class="d-flex align-items-center">
@@ -823,6 +866,109 @@
                 </div>
             </div>
         </div>
+
+        <section aria-labelledby="group-works-title" class="mt-5">
+            <div class="page-title" id="group-works-title">Group Works</div>
+
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="work-card">
+                        <div class="thumb-box">
+                            <img src="Photo/SignBridge.png" alt="SignBridge Capstone Project thumbnail" loading="lazy">
+                        </div>
+                        <h3>SignBridge</h3>
+                        <p>
+                            SignBridge is our Capstone project, a Flutter mobile app designed to make communication
+                            more accessible between the Deaf and hard-of-hearing community and the people around them.
+                            We built it on the belief that everyone deserves to be heard, understood, and included.
+                        </p>
+                        <a href="https://abulencialeanne.github.io/website_signbridge/?fbclid=IwY2xjawWhfXFleHRuA2FlbQIxMABwZG9mAWJyaWQRMUNCWGFPdEoxUjVtRll5NHpzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfZCc3URgP3lmdUMLM2XsiyhMSuj13gqsQa-ydmMiwaXaiflpAdY_eX4g0wkE_aem_mHRx6X9PkkGrHMtSonkHrA#community"
+                            target="_blank" rel="noopener" class="btn-view">View Website</a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="work-card">
+                        <div class="thumb-box">
+                            <img src="Photo/Electripid.png" alt="Electripid project thumbnail" loading="lazy">
+                        </div>
+                        <h3>Electripid</h3>
+                        <p>Electripid is an electricity management system that uses machine learning to forecast electricity consumption and detect usage anomalies, while computing the consumption of your household appliances.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="work-card">
+                        <div class="thumb-box">
+                            <img src="Photo/Learnexus.png" alt="Learnexus project thumbnail" loading="lazy">
+                        </div>
+                        <h3>Learnexus</h3>
+                        <p>A learning-focused group project designed to connect learners with helpful resources and create a more engaging learning experience.</p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="work-card">
+                        <div class="thumb-box">
+                            <img src="Photo/Mangofy.png?v=20261230" alt="Mangofy logo" loading="lazy">
+                        </div>
+                        <h3>Mangofy</h3>
+                        <p>
+                            Mangofy is an AI-powered Android app that detects mango ripeness through image scanning.
+                            Classifies mangoes as Unripe, Early Ripe, Partially Ripe, or Ripe, with confidence scores,
+                            harvest recommendations, and storage tips.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="work-card">
+                        <div class="thumb-box">
+                            <img src="Photo/CBOS.png" alt="CBOS project thumbnail" loading="lazy">
+                        </div>
+                        <h3>CBOS</h3>
+                        <p>
+                            CBOS is a barangay portal that lets residents request certificates and
+                            submit feedback online. It reduces the need for long queues and repeated office visits,
+                            while giving the barangay a more organized way to receive and manage requests and concerns
+                            from the community.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="work-card">
+                        <div class="thumb-box">
+                            <img src="Photo/Creovate.png" alt="Creovate project thumbnail" loading="lazy">
+                        </div>
+                        <h3>Creovate</h3>
+                        <p>
+                            Creovate is an online art marketplace that connects artists and customers
+                            through a platform for discovering, purchasing, and commissioning creative artworks. It
+                            offers Abstract Art, Digital Art, Drawings, Paintings, and Customized Art Commissions,
+                            where customers can submit references or specify preferred art styles. The website also
+                            features an integrated shopping cart, order viewing, customer feedback, and a chatbot for
+                            art-related inquiries and commission information.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="work-card">
+                        <div class="thumb-box">
+                            <img src="Photo/GO-CO!.png" alt="Go-CO! project thumbnail" loading="lazy">
+                        </div>
+                        <h3>Go-CO!</h3>
+                        <p>
+                            GO-CO! is an interactive browser-based game where players protect floating
+                            balloons carrying adorable cats from incoming birds by clicking the birds before they hit
+                            the balloons and send the cats into the water. Each level adds more balloons and birds,
+                            with faster birds, challenging players' reflexes, focus, and hand-eye coordination.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
 
      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
