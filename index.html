@@ -58,8 +58,8 @@
         }
 
         .circle-image {
-            width: 260px;
-            max-width: 55vw;
+            width: clamp(180px, 50vw, 260px);
+            max-width: 100%;
             aspect-ratio: 1;
             background-color: white;
             border-radius: 50%;
@@ -429,7 +429,7 @@
         }
 
         body.dark-mode .circle-image {
-            background-color: #2d2d2d;
+            background-color: #ffffff;
             border-color: #6B8F71;
         }
 
